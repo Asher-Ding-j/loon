@@ -1,10 +1,29 @@
-
 # NAME: IBKR
-# DESCRIPTION: Interactive Brokers Direct Rules
+# DESCRIPTION: Interactive Brokers 全量分流规则（v2：剔除直连不通的监控域名）
+# UPDATED: 2026-12-05
+#
+# 本文件为纯规则列表，不含策略名；策略在 Loon 主配置 [Remote Rule] 的 policy= 指定：
+#   全走直连 -> policy=DIRECT      走代理 -> policy=<你的代理策略组>
+#
+# v2 变更（依据第二次抓包 171 个请求）：
+#   - 移除 go-mpulse.net / akstat.io：这两个纯监控域名解析到 Akamai 境外节点，
+#     直连 7 次请求全部无响应、持续重试 32 秒。请改在主配置 [Rule] 顶部用
+#     REJECT 处理（见下方【配套】），不要放进本规则集跟着 DIRECT 走。
+#   - 其余保持 v1：官方 CSP 白名单 + 抓包实证的第三方组件 + 地区域名兜底。
+#
+# 【配套：主配置 [Rule] 顶部需另加两行，Remote Rule 之前】
+#   DOMAIN-SUFFIX,go-mpulse.net,REJECT
+#   DOMAIN-SUFFIX,akstat.io,REJECT
+# 【引用行：[Remote Rule]】
+#   https://raw.githubusercontent.com/Asher-Ding-j/loon/main/IBKR/IBKR.list, policy=DIRECT, tag=IBKR, enabled=true
 
-# IBKR Main Domains
+# --- 1. IBKR 主域名 ---
 DOMAIN-SUFFIX,interactivebrokers.com
 DOMAIN-SUFFIX,ibkr.com
+
+# --- 2. 自有域名 / 地区站 / 品牌域名 ---
+# DOMAIN-SUFFIX,interactivebrokers.com 匹配不到 .co.jp/.eu/.com.hk 等后缀，
+# 用 KEYWORD 一条兜住全部自有域名，并防止未来新增域名漏网。
 DOMAIN-KEYWORD,interactivebrokers
 DOMAIN-SUFFIX,ibkr.com.cn
 DOMAIN-SUFFIX,ibkr.com.sg
@@ -16,17 +35,38 @@ DOMAIN,ibkr.docebosaas.com
 DOMAIN,ibkr.paxosclients.com
 DOMAIN,ibkr.zerohashforclients.com
 DOMAIN-KEYWORD,ibkr
+
+# --- 3. 抓包实证漏网的第三方组件（个股评级 / OmniVest 等界面）---
+# widgets.tipranks.com : 抓包有 DoH 查询记录，分析师评级组件
+# cdn.jsdelivr.net     : OmniVest 的 JS 动态加载 vue@2.7.16
 DOMAIN-SUFFIX,widgets.tipranks.com
 DOMAIN-SUFFIX,jsdelivr.net
+
+# --- 4. 官方 CSP frame-ancestors 白名单中的 IBKR 业务组件 ---
 DOMAIN-SUFFIX,site.recognia.com
 DOMAIN-SUFFIX,portfolioanalyst.com
 DOMAIN-SUFFIX,interactiveadvisors.com
 DOMAIN-SUFFIX,clientam.com
 DOMAIN-SUFFIX,clientam.ch
 DOMAIN-SUFFIX,clientam.com.hk
-DOMAIN-SUFFIX,go-mpulse.net
-DOMAIN-SUFFIX,akstat.io
 DOMAIN-SUFFIX,unicornsecurities.com.hk
 DOMAIN-SUFFIX,xstaging.tv
 DOMAIN-SUFFIX,greenwichcompliance.com
 
+# --- 5. 无需添加（说明用）---
+# /tws.proxy/* 下的 Benzinga / ForecastX / Morningstar 均由 api.ibkr.com 反向代理，
+# gdcdyn.interactivebrokers.com 已被第 1 组覆盖；
+# news3 / option.chains / fundamentals / omnivest / webui / ibfonts 也全在 api.ibkr.com 下。
+
+# --- 6. 可选：白标合作券商（默认关闭，普通用户用不到）---
+# DOMAIN-SUFFIX,lynx.nl
+# DOMAIN-SUFFIX,lynxbroker.com
+# DOMAIN-SUFFIX,lynx-trader.com
+# DOMAIN-SUFFIX,lynxplus.com
+# DOMAIN-SUFFIX,traderfox.com
+# DOMAIN-SUFFIX,worldtrader.hsbc.ae
+# DOMAIN-SUFFIX,bsmart.quantex.com.ar
+# DOMAIN,www.ig.com
+#
+# 注意：youtube.com 切勿整域写入（CSP 里仅用于内嵌视频），
+#       否则所有 YouTube 流量都会被导向本规则集的策略。
