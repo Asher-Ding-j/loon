@@ -5,4 +5,28 @@
 # IBKR Main Domains
 DOMAIN-SUFFIX,interactivebrokers.com
 DOMAIN-SUFFIX,ibkr.com
+DOMAIN-KEYWORD,interactivebrokers
+DOMAIN-SUFFIX,ibkr.com.cn
+DOMAIN-SUFFIX,ibkr.com.sg
+DOMAIN-SUFFIX,ibkram.com
+DOMAIN-SUFFIX,ibkrcampus.com
+DOMAIN-SUFFIX,ibkrguides.com
+DOMAIN-SUFFIX,ibkrcampusstg.wpenginepowered.com
+DOMAIN,ibkr.docebosaas.com
+DOMAIN,ibkr.paxosclients.com
+DOMAIN,ibkr.zerohashforclients.com
+DOMAIN-KEYWORD,ibkr
+DOMAIN-SUFFIX,widgets.tipranks.com
+DOMAIN-SUFFIX,jsdelivr.net
+DOMAIN-SUFFIX,site.recognia.com
+DOMAIN-SUFFIX,portfolioanalyst.com
+DOMAIN-SUFFIX,interactiveadvisors.com
+DOMAIN-SUFFIX,clientam.com
+DOMAIN-SUFFIX,clientam.ch
+DOMAIN-SUFFIX,clientam.com.hk
+DOMAIN-SUFFIX,go-mpulse.net
+DOMAIN-SUFFIX,akstat.io
+DOMAIN-SUFFIX,unicornsecurities.com.hk
+DOMAIN-SUFFIX,xstaging.tv
+DOMAIN-SUFFIX,greenwichcompliance.com
 
